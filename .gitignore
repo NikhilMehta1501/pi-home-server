@@ -1,0 +1,39 @@
+# Environment and secrets
+.env
+*.env
+.env.*
+.env.local
+.env.*.local
+
+# Docker Compose (may contain passwords, tokens, hostnames)
+docker-compose*.yml
+docker-compose*.yaml
+compose*.yml
+compose*.yaml
+
+# Keys and certificates
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# SSH and auth
+id_rsa
+id_ed25519
+*.pub
+.git-credentials
+
+# Local / editor
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Logs and temp
+*.log
+tmp/
+temp/
+*.tmp
