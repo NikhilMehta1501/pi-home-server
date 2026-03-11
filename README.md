@@ -28,8 +28,42 @@ The large drive holds Immich’s library and Nextcloud’s data; the SD card run
 - **Immich** – Self-hosted photo and video library with face detection, albums, and mobile apps. Replaces Google Photos and similar services. Runs with PostgreSQL, Redis (Valkey), and a separate machine-learning container for face recognition and smart search.
 - **Nextcloud** – File storage, sync, and sharing (like Dropbox/Google Drive). Runs with MariaDB as the database.
 - **Pairdrop** – Quick device-to-device file sharing on the local network (optional extra).
+- **Beszel** – Lightweight monitoring dashboard and agent. Tracks Raspberry Pi CPU, memory, network, Docker container stats, and disk usage (including the 5 TB drive) so I can see how the server is behaving over time.
 
 All services run in Docker and are managed with Docker Compose.
+
+The Beszel services look like this (keys/tokens omitted here on purpose):
+
+```yaml
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    container_name: beszel
+    restart: unless-stopped
+    environment:
+      APP_URL: http://localhost:8090
+    ports:
+      - 8090:8090
+    volumes:
+      - ./beszel_data:/beszel_data
+      - ./beszel_socket:/beszel_socket
+
+  beszel-agent:
+    image: henrygd/beszel-agent:latest
+    container_name: beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./beszel_socket:/beszel_socket
+      - ./beszel_agent_data:/var/lib/beszel-agent
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /mnt/disk1/.beszel:/extra-filesystems/sda1__5TB:ro
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      KEY: "<public key>"
+      TOKEN: "<token>"
+      HUB_URL: "http://localhost:8090"
+```
 
 ## Migration
 

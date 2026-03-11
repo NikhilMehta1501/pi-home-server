@@ -29,6 +29,8 @@ Everything runs in Docker. From the running stack:
 | Nextcloud | `nextcloud:latest` | File sync and sharing app |
 | Nextcloud DB | MariaDB 10 | Nextcloud database |
 | Pairdrop | `pairdrop` | Local file transfer between devices |
+| Beszel hub | `henrygd/beszel` | Web UI and time-series store for metrics |
+| Beszel agent | `henrygd/beszel-agent` | Runs on the Pi, reads Docker stats and disks (root and `/mnt/disk1`) |
 
-So in practice: **Immich** = server + ML + Postgres + Valkey (and optionally partner-sharing). **Nextcloud** = app + MariaDB. **Pairdrop** = standalone.
+So in practice: **Immich** = server + ML + Postgres + Valkey (and optionally partner-sharing). **Nextcloud** = app + MariaDB. **Pairdrop** = standalone. **Beszel** = hub + agent for monitoring the Pi and its containers.
 
